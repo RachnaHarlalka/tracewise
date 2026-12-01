@@ -26,8 +26,8 @@ The developer is an experienced full-stack engineer but NEW to LLM apps and AI o
   No long explanations unless I ask for more detail ("explain more").
 
 ## Current status
-Phase: 1 — RepoLens test app
-Step: 7 — API + Postgres/pgvector
+Phase: 1 — RepoLens test app (Steps 1–7 done)
+Step: Phase 1 review + "explain RAG to a friend" in the log, then Phase 2
 (Update this section at the end of every step.)
 
 ## Stack (free only — no paid services, no AWS)
