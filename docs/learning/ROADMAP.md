@@ -56,7 +56,7 @@ Done = you can answer the Learn questions without looking anything up.
 - **Try:** One fake tool (`get_time`) and watch the request/response JSON.
 - **Build:** `read_file`, `search_code`, `list_issues`, with a loop limit.
 
-### [ ] Step 7 — API + Postgres/pgvector
+### [X] Step 7 — API + Postgres/pgvector
 
 - **Learn:** What is a vector database? What does pgvector add to Postgres?
   Why persist embeddings instead of recomputing them?
