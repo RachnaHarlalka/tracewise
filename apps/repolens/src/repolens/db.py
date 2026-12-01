@@ -114,6 +114,33 @@ def _mark_ready(
   )
 
 
+def claim_for_indexing(conn: psycopg.Connection, branch_id: int) -> bool:
+  """Atomically move the branch to 'indexing'. True if this caller won the job.
+
+  Check and set happen in ONE statement, so two requests can't both win:
+  Postgres locks the row, and the second UPDATE re-checks the WHERE after the
+  first commits, finds 'indexing', and updates nothing.
+  """
+  row = conn.execute(
+    """
+    UPDATE branches
+    SET status = 'indexing', error = NULL
+    WHERE id = %s AND status NOT IN ('indexing', 'ready')
+    RETURNING id
+    """,
+    (branch_id,),
+  ).fetchone()
+  return row is not None
+
+
+def mark_failed(conn: psycopg.Connection, branch_id: int, error: str) -> None:
+  """Indexing crashed: record why, so the branch doesn't look 'queued' forever."""
+  conn.execute(
+    "UPDATE branches SET status = 'failed', error = %s WHERE id = %s",
+    (error, branch_id),
+  )
+
+
 def search_chunks(
   conn: psycopg.Connection, branch_id: int, question_embedding: list[float], k: int
 ) -> list[tuple[float, Chunk]]:

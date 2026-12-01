@@ -5,7 +5,8 @@ from fastapi import FastAPI, HTTPException
 from repolens.chat import chat_turn
 from repolens.config import EMBEDDING_MODEL_NAME, SYSTEM_PROMPT_TEXT, TopK
 from repolens.db import (
-  connect, get_branch, get_or_create_branch, get_or_create_repo, load_files, save_index, search_chunks,
+  connect, get_branch, get_or_create_branch, get_or_create_repo, load_files,
+  claim_for_indexing, mark_failed, save_index, search_chunks,
 )
 from repolens.embeddings import embed_data
 from repolens.ingest import get_default_branch, ingest, parse_repo_url, to_zip_url
@@ -40,28 +41,40 @@ def index(req: IndexRequest):
   if branch is None:
     raise HTTPException(404, "Repo not found on GitHub (or GitHub unreachable)")
 
-  # 3. Make sure the repo and branch rows exist; reuse a finished index.
+  # 3. Make sure the repo and branch rows exist, then try to claim the indexing job.
+  #    Only one request can win the claim; the others see why they lost.
   with connect() as conn:
     repo_id = get_or_create_repo(conn, owner, repo, f"https://github.com/{owner}/{repo}")
     branch_id = get_or_create_branch(conn, repo_id, branch)
-    _, _, status = get_branch(conn, branch_id)
-  if status == "ready":
-    return IndexResponse(
-      branch_id=branch_id, owner=owner, repo=repo, branch=branch,
-      status=status, total_chunks=None, reused=True,
-    )
+    claimed = claim_for_indexing(conn, branch_id)
+    if not claimed:
+      _, _, status = get_branch(conn, branch_id)
+  if not claimed:
+    if status == "ready":
+      return IndexResponse(
+        branch_id=branch_id, owner=owner, repo=repo, branch=branch,
+        status=status, total_chunks=None, reused=True,
+      )
+    raise HTTPException(409, "This branch is already being indexed. Try again shortly.")
 
-  # 4. Download + chunk + embed. Slow, so no DB connection is held here.
-  chunks, files = ingest(to_zip_url(req.repo_url, branch))
-  if not chunks:
-    raise HTTPException(404, f"Nothing downloaded for branch '{branch}'. Is the repo public?")
-  embeddings = embed_data(["search_document: " + c.content for c in chunks])
-  for chunk, embedding in zip(chunks, embeddings):
-    chunk.embedding = embedding
+  try:
+    # 4. Download + chunk + embed. Slow, so no DB connection is held here.
+    chunks, files = ingest(to_zip_url(req.repo_url, branch))
+    if not chunks:
+      raise HTTPException(404, f"Nothing downloaded for branch '{branch}'. Is the repo public?")
+    embeddings = embed_data(["search_document: " + c.content for c in chunks])
+    for chunk, embedding in zip(chunks, embeddings):
+      chunk.embedding = embedding
 
-  # 5. Save everything in one transaction (save_index marks the branch 'ready').
-  with connect() as conn:
-    save_index(conn, branch_id, files, chunks, EMBEDDING_MODEL_NAME)
+    # 5. Save everything in one transaction (save_index marks the branch 'ready').
+    with connect() as conn:
+      save_index(conn, branch_id, files, chunks, EMBEDDING_MODEL_NAME)
+  except Exception as err:
+    # Record the failure, then let the error reach the client as before.
+    reason = err.detail if isinstance(err, HTTPException) else repr(err)
+    with connect() as conn:
+      mark_failed(conn, branch_id, reason)
+    raise
 
   return IndexResponse(
     branch_id=branch_id, owner=owner, repo=repo, branch=branch,
