@@ -9,7 +9,7 @@ The developer is an experienced full-stack engineer but NEW to LLM apps and AI o
 - @docs/architecture/PROJECT_OVERVIEW.md — the problem, concepts, architecture, RepoLens, constraints
 - @docs/learning/WORKFLOW.md — learning loop, what I write vs what you may generate, skills
 - @docs/learning/ROADMAP.md — phases, steps, and Learn/Try/Build for each
-- @docs/learning/NOVEMBER_PLAN.md — this month's committed deadlines and checkpoints
+- @docs/learning/DECEMBER_PLAN.md — this month's committed deadlines and checkpoints (NOVEMBER_PLAN.md = last month, closed)
 - docs/decisions/ — why key choices were made (read when a choice is questioned)
 
 ## How to work with me (most important section)
