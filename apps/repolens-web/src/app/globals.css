@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* RepoLens dark theme. Use as Tailwind colors: bg-panel, text-muted, border-line, bg-accent/15, ... */
+@theme {
+  --color-background: #07080b;
+  --color-foreground: #e9ebf1;
+  --color-panel: #0d0f14;
+  --color-panel2: #12151c;
+  --color-line: #1e222c;
+  --color-line2: #2a2f3b;
+  --color-muted: #838b9b;
+  --color-dim: #5b6272;
+  --color-accent: #2f6bff;
+  --color-accent-text: #7ea3ff;
+  --color-ok: #3ddc97;
+  --color-bad: #ff7b72;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 14px;
+  line-height: 1.55;
+}
