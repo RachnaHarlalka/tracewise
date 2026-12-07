@@ -39,6 +39,7 @@ Step: Phase 1 review + "explain RAG to a friend" in the log, then Phase 2
 
 ## Repo layout (folders are added only when their phase starts)
 - apps/repolens/        RepoLens test app (Phase 1)
+- apps/repolens-web/    RepoLens chat UI, Next.js, AI-generated (ADR 0005)
 - packages/sdk-python/  Tracewise Python SDK (Phase 2)
 - apps/api/             Ingestion + query API, FastAPI (Phase 2)
 - apps/worker/          Background workers: ingestion, eval runs (Phase 2/4)
@@ -58,4 +59,6 @@ Step: Phase 1 review + "explain RAG to a friend" in the log, then Phase 2
 - Commit messages: short, one line (`phase1: step7 api endpoints`).
 
 ## Commands
-(Fill in as they appear, e.g. how to run RepoLens, tests, docker compose.)
+- Postgres: `docker compose up -d` (repo root, port 5433)
+- RepoLens API: `cd apps/repolens && uv run uvicorn repolens.api:app --reload` (port 8000)
+- RepoLens UI: `cd apps/repolens-web && npm run dev` (http://localhost:3000)

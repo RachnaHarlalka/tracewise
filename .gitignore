@@ -34,3 +34,6 @@ logs/
 
 # RepoLens per-question traces (stand-in until Tracewise exists)
 apps/repolens/traces/
+
+# Step 7 flow dumps (learning aid output)
+apps/repolens/flow_dumps/
