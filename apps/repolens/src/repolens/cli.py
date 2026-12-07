@@ -1,18 +1,20 @@
 from repolens.chat import chat_turn
-from repolens.config import SYSTEM_PROMPT_TEXT
+from repolens.config import SYSTEM_PROMPT_TEXT, TopK
 from repolens.embeddings import embed_data
-from repolens.ingest import ingest, to_zip_url
+from repolens.ingest import ingest, parse_repo_url, to_zip_url
+from repolens.retrieval import search
 
 
 def main()-> None:
   repo_url = input("Give the GitHub repo URL you want answers about: ")
   try:
+    owner, repo, branch = parse_repo_url(repo_url)
     zip_url = to_zip_url(repo_url)
   except ValueError as err:
     print(err)
     return
 
-  chunks = ingest(zip_url)
+  chunks,files = ingest(zip_url)
   if not chunks:
     print("Nothing downloaded. Is the repo public?")
     return
@@ -32,7 +34,7 @@ def main()-> None:
     try:
       user_input = input("User :").strip()
     except (EOFError, KeyboardInterrupt):
-      print("Error",)
+      print("\nBye")
       break
 
     if user_input.lower() == "quit":
@@ -40,10 +42,10 @@ def main()-> None:
     if not user_input:
       continue
 
-
-
     try:
-      response = chat_turn(user_input,messages,chunks)
+      # The CLI keeps chunks in memory, so it searches here; the API searches Postgres instead.
+      results = search(user_input, chunks, TopK)
+      response = chat_turn(user_input,messages,results,owner,repo,files)
     except Exception as err:
       print("Error",err)
       continue

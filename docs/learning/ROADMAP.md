@@ -49,14 +49,14 @@ Done = you can answer the Learn questions without looking anything up.
 - **Try:** Ask the same question with the right chunks, wrong chunks, no chunks.
 - **Build:** Retrieve → build prompt → answer, citing file paths.
 
-### [ ] Step 6 — Tool calling
+### [X] Step 6 — Tool calling
 
 - **Learn:** What is tool calling? Who actually runs the tool (your code, not
   the LLM)? What is the tool-call loop? What is an "agent"?
 - **Try:** One fake tool (`get_time`) and watch the request/response JSON.
 - **Build:** `read_file`, `search_code`, `list_issues`, with a loop limit.
 
-### [ ] Step 7 — API + Postgres/pgvector
+### [X] Step 7 — API + Postgres/pgvector
 
 - **Learn:** What is a vector database? What does pgvector add to Postgres?
   Why persist embeddings instead of recomputing them?

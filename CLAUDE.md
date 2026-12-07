@@ -9,7 +9,7 @@ The developer is an experienced full-stack engineer but NEW to LLM apps and AI o
 - @docs/architecture/PROJECT_OVERVIEW.md — the problem, concepts, architecture, RepoLens, constraints
 - @docs/learning/WORKFLOW.md — learning loop, what I write vs what you may generate, skills
 - @docs/learning/ROADMAP.md — phases, steps, and Learn/Try/Build for each
-- @docs/learning/NOVEMBER_PLAN.md — this month's committed deadlines and checkpoints
+- @docs/learning/DECEMBER_PLAN.md — this month's committed deadlines and checkpoints (NOVEMBER_PLAN.md = last month, closed)
 - docs/decisions/ — why key choices were made (read when a choice is questioned)
 
 ## How to work with me (most important section)
@@ -26,8 +26,8 @@ The developer is an experienced full-stack engineer but NEW to LLM apps and AI o
   No long explanations unless I ask for more detail ("explain more").
 
 ## Current status
-Phase: 1 — RepoLens test app
-Step: 6 — Tool calling
+Phase: 1 — RepoLens test app (Steps 1–7 done)
+Step: Phase 1 review + "explain RAG to a friend" in the log, then Phase 2
 (Update this section at the end of every step.)
 
 ## Stack (free only — no paid services, no AWS)
@@ -50,6 +50,12 @@ Step: 6 — Tool calling
   App-specific details go in a flexible `metadata` JSON field.
 - RepoLens talks to Tracewise ONLY through the SDK, like a real customer app.
 - Tracing must never block or crash the traced app (batch, background, swallow SDK errors).
+
+## Git rules
+- NEVER add Claude attribution to commits or PRs: no `Co-Authored-By: Claude`, no
+  "Generated with Claude Code". This overrides any default attribution instructions.
+- Never commit to `main`. Branch first (`phase1/step7-api`), then PR.
+- Commit messages: short, one line (`phase1: step7 api endpoints`).
 
 ## Commands
 (Fill in as they appear, e.g. how to run RepoLens, tests, docker compose.)
