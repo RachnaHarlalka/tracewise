@@ -10,5 +10,20 @@ services:
     volumes:
       - repolens_data:/var/lib/postgresql/data
       - ./apps/repolens/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+  # Tracewise's own database (the platform), separate from RepoLens's (a customer app).
+  tracewise-db:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=tracewise_user
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=tracewise_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - tracewise_data:/var/lib/postgresql/data
+      - ./apps/api/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
 volumes:
   repolens_data:
+  tracewise_data:
