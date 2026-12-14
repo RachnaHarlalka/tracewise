@@ -62,3 +62,4 @@ Step: Phase 1 review + "explain RAG to a friend" in the log, then Phase 2
 - Postgres: `docker compose up -d` (repo root). RepoLens db on 5433, Tracewise db (`tracewise-db`) on 5434
 - RepoLens API: `cd apps/repolens && uv run uvicorn repolens.api:app --reload` (port 8000)
 - RepoLens UI: `cd apps/repolens-web && npm run dev` (http://localhost:3000)
+- ER diagram: `python3 scripts/er_diagram.py` (regenerate after every apps/api/schema.sql change)
