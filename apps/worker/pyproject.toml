@@ -1,0 +1,30 @@
+[project]
+name = "worker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rachna Harlalka", email = "rachnaharlalka12345@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "psycopg[binary]>=3.3.10",
+    "redis>=8.2.1",
+    "tracewise-api",
+]
+
+[project.scripts]
+worker = "worker.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+tracewise-api = { path = "../api", editable = true }
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

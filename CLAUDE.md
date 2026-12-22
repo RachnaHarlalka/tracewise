@@ -10,6 +10,7 @@ The developer is an experienced full-stack engineer but NEW to LLM apps and AI o
 - @docs/learning/WORKFLOW.md — learning loop, what I write vs what you may generate, skills
 - @docs/learning/ROADMAP.md — phases, steps, and Learn/Try/Build for each
 - @docs/learning/DECEMBER_PLAN.md — this month's committed deadlines and checkpoints (NOVEMBER_PLAN.md = last month, closed)
+- docs/learning/WORK_LOG.md — plain-language log of each piece of work (add an entry around every commit)
 - docs/decisions/ — why key choices were made (read when a choice is questioned)
 
 ## How to work with me (most important section)
@@ -26,8 +27,8 @@ The developer is an experienced full-stack engineer but NEW to LLM apps and AI o
   No long explanations unless I ask for more detail ("explain more").
 
 ## Current status
-Phase: 1 — RepoLens test app (Steps 1–7 done)
-Step: Phase 1 review + "explain RAG to a friend" in the log, then Phase 2
+Phase: 2 — Span recording (Phase 1 closed)
+Step: ingestion API + Redis queue + worker done. Next: SDK design doc (deferred fixes in docs/learning/LATER.md)
 (Update this section at the end of every step.)
 
 ## Stack (free only — no paid services, no AWS)
