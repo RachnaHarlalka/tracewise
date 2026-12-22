@@ -1,7 +1,10 @@
 -- Tracewise storage: one project (an app that sends data) has many traces; a trace has many spans.
 -- Generic for any AI app: app-specific details go in the `metadata` JSONB columns.
 -- Runs once, when the Tracewise Postgres volume is created (docker-entrypoint-initdb.d).
--- After changing it: docker compose down -v && docker compose up -d
+-- After changing it, apply the same change to the live DB with ALTER TABLE (keeps data), or
+-- recreate only the Tracewise DB (wipes its data):
+--   docker compose rm -sf tracewise-db && docker volume rm tracewise_tracewise_data && docker compose up -d tracewise-db
+-- Never `docker compose down -v`: it also deletes RepoLens's database volume.
 --
 -- IDs of traces and spans are UUIDs created by the SDK, so a child can point to its parent
 -- before anything is saved. spans.trace_id and spans.parent_span_id have no foreign keys on
