@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="684" viewBox="0 0 1400 684" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
-<rect width="1400" height="684" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="708" viewBox="0 0 1400 708" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+<rect width="1400" height="708" fill="#ffffff"/>
 <text x="40" y="44" font-size="20" font-weight="700" fill="#111827">Tracewise database: ER diagram</text>
 <text x="40" y="68" font-size="13" fill="#6b7280">Generated from apps/api/schema.sql by scripts/er_diagram.py. Do not edit by hand.</text>
 <rect x="40" y="176" width="300" height="128" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
@@ -55,7 +55,7 @@
 <line x1="480" y1="408" x2="780" y2="408" stroke="#f0f1f3"/>
 <text x="532" y="424" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">metadata</text>
 <text x="768" y="424" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSONB</text>
-<rect x="920" y="176" width="300" height="368" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+<rect x="920" y="176" width="300" height="392" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
 <path d="M920 208 V184 a8 8 0 0 1 8 -8 H1212 a8 8 0 0 1 8 8 V208 Z" fill="#059669"/>
 <text x="932" y="197" font-size="14" font-weight="700" fill="#ffffff">spans</text>
 <text x="932" y="224" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
@@ -68,39 +68,43 @@
 <text x="972" y="272" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">parent_span_id</text>
 <text x="1208" y="272" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">UUID</text>
 <line x1="920" y1="280" x2="1220" y2="280" stroke="#f0f1f3"/>
-<text x="932" y="296" font-size="10.5" font-weight="700" fill="#0891b2">IX</text>
-<text x="972" y="296" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">trace_id</text>
-<text x="1208" y="296" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">UUID</text>
+<text x="932" y="296" font-size="10.5" font-weight="700" fill="#4f46e5">FK</text>
+<text x="972" y="296" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">project_id</text>
+<text x="1208" y="296" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INTEGER</text>
 <line x1="920" y1="304" x2="1220" y2="304" stroke="#f0f1f3"/>
-<text x="972" y="320" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model</text>
-<text x="1208" y="320" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TEXT</text>
+<text x="932" y="320" font-size="10.5" font-weight="700" fill="#0891b2">IX</text>
+<text x="972" y="320" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">trace_id</text>
+<text x="1208" y="320" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">UUID</text>
 <line x1="920" y1="328" x2="1220" y2="328" stroke="#f0f1f3"/>
-<text x="972" y="344" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">status</text>
+<text x="972" y="344" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model</text>
 <text x="1208" y="344" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TEXT</text>
 <line x1="920" y1="352" x2="1220" y2="352" stroke="#f0f1f3"/>
-<text x="972" y="368" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">failed_reason</text>
+<text x="972" y="368" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">status</text>
 <text x="1208" y="368" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TEXT</text>
 <line x1="920" y1="376" x2="1220" y2="376" stroke="#f0f1f3"/>
-<text x="972" y="392" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">prompt_tokens</text>
-<text x="1208" y="392" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INTEGER</text>
+<text x="972" y="392" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">failed_reason</text>
+<text x="1208" y="392" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TEXT</text>
 <line x1="920" y1="400" x2="1220" y2="400" stroke="#f0f1f3"/>
-<text x="972" y="416" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">output_tokens</text>
+<text x="972" y="416" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">prompt_tokens</text>
 <text x="1208" y="416" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INTEGER</text>
 <line x1="920" y1="424" x2="1220" y2="424" stroke="#f0f1f3"/>
-<text x="972" y="440" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">start_time</text>
-<text x="1208" y="440" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TIMESTAMPTZ</text>
+<text x="972" y="440" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">output_tokens</text>
+<text x="1208" y="440" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">INTEGER</text>
 <line x1="920" y1="448" x2="1220" y2="448" stroke="#f0f1f3"/>
-<text x="972" y="464" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">end_time</text>
+<text x="972" y="464" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">start_time</text>
 <text x="1208" y="464" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TIMESTAMPTZ</text>
 <line x1="920" y1="472" x2="1220" y2="472" stroke="#f0f1f3"/>
-<text x="972" y="488" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">input</text>
-<text x="1208" y="488" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSONB</text>
+<text x="972" y="488" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">end_time</text>
+<text x="1208" y="488" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">TIMESTAMPTZ</text>
 <line x1="920" y1="496" x2="1220" y2="496" stroke="#f0f1f3"/>
-<text x="972" y="512" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">output</text>
+<text x="972" y="512" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">input</text>
 <text x="1208" y="512" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSONB</text>
 <line x1="920" y1="520" x2="1220" y2="520" stroke="#f0f1f3"/>
-<text x="972" y="536" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">metadata</text>
+<text x="972" y="536" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">output</text>
 <text x="1208" y="536" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSONB</text>
+<line x1="920" y1="544" x2="1220" y2="544" stroke="#f0f1f3"/>
+<text x="972" y="560" font-size="12.5" font-weight="400" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">metadata</text>
+<text x="1208" y="560" font-size="11" fill="#6b7280" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JSONB</text>
 <path d="M340 220.0 H410.0 V228.0 H480" fill="none" stroke="#374151" stroke-width="1.6"/>
 <line x1="348" y1="213.0" x2="348" y2="227.0" stroke="#374151" stroke-width="1.6"/><line x1="354" y1="213.0" x2="354" y2="227.0" stroke="#374151" stroke-width="1.6"/><line x1="468" y1="228.0" x2="480" y2="221.0" stroke="#374151" stroke-width="1.6"/><line x1="468" y1="228.0" x2="480" y2="235.0" stroke="#374151" stroke-width="1.6"/><circle cx="461" cy="228.0" r="5" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
 <text x="362" y="199.0" font-size="11" fill="#374151">has</text>
@@ -108,14 +112,18 @@
 <path d="M1220 220.0 H1282 V268.0 H1220" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4"/>
 <line x1="1228" y1="213.0" x2="1228" y2="227.0" stroke="#374151" stroke-width="1.6"/><circle cx="1239" cy="220.0" r="5" fill="#ffffff" stroke="#374151" stroke-width="1.6"/><line x1="1232" y1="268.0" x2="1220" y2="261.0" stroke="#374151" stroke-width="1.6"/><line x1="1232" y1="268.0" x2="1220" y2="275.0" stroke="#374151" stroke-width="1.6"/><circle cx="1239" cy="268.0" r="5" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
 <text x="1288" y="248.0" font-size="11" fill="#374151">parent of</text>
-<path d="M780 180.0 H850.0 V292.0 H920" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4"/>
-<line x1="788" y1="173.0" x2="788" y2="187.0" stroke="#374151" stroke-width="1.6"/><line x1="794" y1="173.0" x2="794" y2="187.0" stroke="#374151" stroke-width="1.6"/><line x1="908" y1="292.0" x2="920" y2="285.0" stroke="#374151" stroke-width="1.6"/><line x1="908" y1="292.0" x2="920" y2="299.0" stroke="#374151" stroke-width="1.6"/><circle cx="901" cy="292.0" r="5" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<path d="M340 220.0 H630.0 V292.0 H920" fill="none" stroke="#374151" stroke-width="1.6"/>
+<line x1="348" y1="213.0" x2="348" y2="227.0" stroke="#374151" stroke-width="1.6"/><line x1="354" y1="213.0" x2="354" y2="227.0" stroke="#374151" stroke-width="1.6"/><line x1="908" y1="292.0" x2="920" y2="285.0" stroke="#374151" stroke-width="1.6"/><line x1="908" y1="292.0" x2="920" y2="299.0" stroke="#374151" stroke-width="1.6"/><circle cx="901" cy="292.0" r="5" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
+<text x="362" y="199.0" font-size="11" fill="#374151">has</text>
+<text x="362" y="212.0" font-size="10.5" fill="#6b7280">FK, cascade delete</text>
+<path d="M780 180.0 H850.0 V316.0 H920" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="788" y1="173.0" x2="788" y2="187.0" stroke="#374151" stroke-width="1.6"/><line x1="794" y1="173.0" x2="794" y2="187.0" stroke="#374151" stroke-width="1.6"/><line x1="908" y1="316.0" x2="920" y2="309.0" stroke="#374151" stroke-width="1.6"/><line x1="908" y1="316.0" x2="920" y2="323.0" stroke="#374151" stroke-width="1.6"/><circle cx="901" cy="316.0" r="5" fill="#ffffff" stroke="#374151" stroke-width="1.6"/>
 <text x="802" y="159.0" font-size="11" fill="#374151">has</text>
 <text x="802" y="172.0" font-size="10.5" fill="#6b7280">no FK</text>
-<rect x="40" y="570" width="1320" height="92" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
-<line x1="56" y1="594" x2="104" y2="594" stroke="#374151" stroke-width="1.6"/>
-<text x="114" y="598" font-size="12" fill="#111827">Enforced foreign key (REFERENCES in the schema)</text>
-<line x1="56" y1="618" x2="104" y2="618" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="114" y="622" font-size="12" fill="#111827">Stored link, no foreign key: spans are sent when they end, so they can arrive before their trace or parent</text>
-<text x="56" y="646" font-size="12" fill="#111827"><tspan font-weight="700">||</tspan> exactly one   <tspan font-weight="700">o|</tspan> zero or one   <tspan font-weight="700">o&lt;</tspan> zero or many   ·   PK primary key · FK foreign key · UK unique · IX indexed</text>
+<rect x="40" y="594" width="1320" height="92" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<line x1="56" y1="618" x2="104" y2="618" stroke="#374151" stroke-width="1.6"/>
+<text x="114" y="622" font-size="12" fill="#111827">Enforced foreign key (REFERENCES in the schema)</text>
+<line x1="56" y1="642" x2="104" y2="642" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="114" y="646" font-size="12" fill="#111827">Stored link, no foreign key: spans are sent when they end, so they can arrive before their trace or parent</text>
+<text x="56" y="670" font-size="12" fill="#111827"><tspan font-weight="700">||</tspan> exactly one   <tspan font-weight="700">o|</tspan> zero or one   <tspan font-weight="700">o&lt;</tspan> zero or many   ·   PK primary key · FK foreign key · UK unique · IX indexed</text>
 </svg>

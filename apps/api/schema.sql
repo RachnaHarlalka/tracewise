@@ -36,6 +36,7 @@ CREATE TABLE spans(
   id UUID PRIMARY KEY,
   name TEXT NOT NULL,
   parent_span_id UUID,
+  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
   trace_id UUID NOT NULL,
   model TEXT,
   status TEXT NOT NULL
