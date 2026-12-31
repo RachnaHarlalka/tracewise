@@ -67,3 +67,8 @@ Other files: LEARNING_LOG.md = what I learned per step · DECEMBER_PLAN.md = wha
 - Ticked the December backend goal (API, waiting line, worker).
 - Started a "later" list of speed and safety fixes, to do after the December plan.
 - Wrote the learning-log entry for the ingestion API.
+
+### Getting ready to design the SDK (23–31 Dec)
+- Wrote learning notes on what an SDK is and on the building blocks of its design (marking steps, nesting, the waiting box, the background sender, retries), plus a plain-words summary.
+- Added notes on Postgres from Python, Python objects and JSON, and background workers.
+- Created the SDK design document with empty sections, ready to fill in.
