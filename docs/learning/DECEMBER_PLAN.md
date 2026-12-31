@@ -6,7 +6,7 @@ Tracewise shares the month with Unisnap, Python hands-on practice and reading
 The test app (Phase 1) is treated as closed.
 
 ## Committed (as in the sheet)
-- [ ] Build the backend that records every AI request step by step: ingestion API, queue and background worker (from Nov)
+- [x] Build the backend that records every AI request step by step: ingestion API, queue and background worker (from Nov)
 - [ ] Design the Python library (SDK) that apps will use to send these records in the background
 
 ## Checkpoints
